@@ -1,20 +1,27 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
- */
 package tarea2;
 
 /**
+ * Programa Tarea 2 de IPC1.
+ * En esta primera versión se van a declarar variables
+ * utilizando diferentes tipos de datos.
  *
- * @author melissa
+ * @author Melissa
  */
 public class Tarea2 {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+
+        // Variables que se utilizaron para representar diferentes datos
+        int edad = 20;
+        double promedio = 85.5;
+        char inicial = 'M';
+        boolean estudianteActivo = true;
+
+        /*
+         * En esta versión se declaran
+         * e inicializan variables de diferentes tipos.
+         */
+
     }
-    
+
 }
