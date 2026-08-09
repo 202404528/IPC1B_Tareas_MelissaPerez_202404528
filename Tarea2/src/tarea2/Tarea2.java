@@ -5,8 +5,7 @@ import java.util.Scanner;
 public class Tarea2 {
 
     /* 
-       Comentario Multilínea:
-       Programa para la Tarea 2 de IPC1.
+       Programa Tarea 2 IPC1.
        Demuestra el uso de métodos, validaciones, tipos primitivos y arreglos 1D y 2D.
     */
 
@@ -24,7 +23,7 @@ public class Tarea2 {
                 }
             } else {
                 System.out.println("Error: Debe ingresar un número entero válido.");
-                entrada.next();
+                entrada.next(); // Limpiar entrada errónea
             }
         }
     }
@@ -50,7 +49,7 @@ public class Tarea2 {
             if (nota < min) min = nota;
         }
 
-        double promedio = (double) suma / notas.length; // Uso de tipo primitivo double
+        double promedio = (double) suma / notas.length; // Uso de tipo double
 
         System.out.println("\n--- RESULTADOS ARREGLO 1D ---");
         System.out.println("Nota Máxima: " + max);
@@ -58,20 +57,47 @@ public class Tarea2 {
         System.out.println("Promedio: " + promedio);
     }
 
+    // Método 4: Lectura, impresión y suma de Arreglo Bidimensional (Responsabilidad: Matriz 2D)
+    public static void procesarMatriz(Scanner entrada, int filas, int columnas) {
+        int[][] matriz = new int[filas][columnas];
+        int sumaTotal = 0;
+
+        System.out.println("\n--- INGRESO DE DATOS MATRIZ 2D ---");
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                matriz[i][j] = leerEnteroValido(entrada, "Elemento [" + i + "][" + j + "] (1-10): ", 1, 10);
+                sumaTotal += matriz[i][j];
+            }
+        }
+
+        System.out.println("\n--- CONTENIDO DE LA MATRIZ ---");
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                System.out.print(matriz[i][j] + "\t");
+            }
+            System.out.println();
+        }
+        System.out.println("Suma total de elementos en la matriz: " + sumaTotal);
+    }
+
     public static void main(String[] args) {
         Scanner entrada = new Scanner(System.in);
 
-        // Declaración de tipos primitivos
+        // Declaración de variables primitivas (int, double, char, boolean)
         int cantidadNotas = 3;
-        char seccion = 'B';
-        boolean sistemaActivo = true;
+        char seccion = 'B'; 
+        boolean sistemaActivo = true; 
 
+        // Comentario de una línea: Flujo principal del programa
         if (sistemaActivo) {
-            System.out.println("=== SISTEMA DE CALIFICACIONES (Sección " + seccion + ") ===");
+            System.out.println("=== SISTEMA DE CALIFICACIONES Y MATRIZ (Sección " + seccion + ") ===");
 
-            // Probar Arreglo 1D
+            // 1. Probar Arreglo 1D
             int[] misNotas = solicitarNotas(entrada, cantidadNotas);
             procesarNotas(misNotas);
+
+            // 2. Probar Arreglo 2D (Matriz 2x2)
+            procesarMatriz(entrada, 2, 2);
         }
 
         entrada.close();
