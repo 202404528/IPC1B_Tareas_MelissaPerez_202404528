@@ -28,7 +28,7 @@ public class SistemaNotas {
             
             switch (opcion) {
                 case 1:
-                   
+                   agregarEstudiante(sc);
                    break;
                 case 2:
                    
@@ -43,13 +43,40 @@ public class SistemaNotas {
                     
                     break;
                 case 6:
-                    System.out.println("Nos vemos. ");
+                    System.out.println("Hasta luego. ");
                     break;
                 default:
                     System.out.println("Opción inválida");
             }
         } while (opcion != 6);
         sc.close();
+    }
+    
+    public static void agregarEstudiante(Scanner sc) {
+        if (cantidad >= MAX) {
+            System.out.println("No se pueden agregar más estudiantes, el sistema está lleno");
+            return;
+        }
+        System.out.println("Ingrese el nombre del estudiante: ");
+        String nombre = sc.nextLine();
+        
+        System.out.println("Ingrese la nota (0-100): ");
+        String textoNota = sc.nextLine();
+        
+        try {
+            double nota = Double.parseDouble(textoNota);
+            if (nota < 0 || nota > 100) {
+                System.out.println("Error: la nota debe estar entre 0 y 100. No se agregó el estudiante.");
+                return;
+            }
+            nombres[cantidad] = nombre;
+            notas[cantidad] = nota;
+            cantidad++;
+            
+            System.out.println("Estudiante agregado correctamente");
+        } catch (NumberFormatException e) {
+            System.out.println("Error: debe ingresar un número válido");
+        }
     }
     
 }
