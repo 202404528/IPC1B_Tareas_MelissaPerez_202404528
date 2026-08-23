@@ -34,7 +34,7 @@ public class SistemaNotas {
                    mostrarOrdenado();
                     break;
                 case 3:
-                    
+                    calcularPromedio();
                     break;
                 case 4:
                     
@@ -101,6 +101,26 @@ public class SistemaNotas {
         for (int i = 0; i < cantidad; i++) {
             System.out.println((i + 1) + ". " + nombres[i] + " - " + notas[i]);
         }
+    }
+    
+    public static void calcularPromedio() {
+        if (cantidad == 0) {
+            System.out.println("No hay estudiantes registrados");
+            return;
+        }
+        
+        double suma = sumaRecursiva(notas, cantidad - 1);
+        double promedio = suma / cantidad;
+        int promedioEntero = (int) (promedio * 100);
+        double promedioRedondeado = promedioEntero / 100.0;
+        System.out.println("El promedio del grupo es: " + promedioRedondeado);
+    }
+    
+    public static double sumaRecursiva(double[] arreglo, int indice) {
+        if (indice < 0) {
+            return 0;
+        }
+        return arreglo[indice] + sumaRecursiva(arreglo, indice - 1);
     }
     
 }
