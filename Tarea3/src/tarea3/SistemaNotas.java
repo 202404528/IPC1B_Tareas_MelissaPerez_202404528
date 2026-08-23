@@ -31,7 +31,7 @@ public class SistemaNotas {
                    agregarEstudiante(sc);
                    break;
                 case 2:
-                   
+                   mostrarOrdenado();
                     break;
                 case 3:
                     
@@ -76,6 +76,30 @@ public class SistemaNotas {
             System.out.println("Estudiante agregado correctamente");
         } catch (NumberFormatException e) {
             System.out.println("Error: debe ingresar un número válido");
+        }
+    }
+    
+    public static void mostrarOrdenado() {
+        if (cantidad == 0) {
+            System.out.println("No hay estudiantes registrados");
+            return;
+        }
+        
+        for (int i = 0; i < cantidad -1; i++) {
+            for (int j = 0; j < cantidad -1 -i; j++) {
+                if (notas[j] < notas[j + 1]) {
+                    double tempNota = notas[j];
+                    notas[j] = notas[j +1];
+                    notas[j + 1] = tempNota;
+                    
+                    String tempNombre = nombres[j];
+                    nombres[j] = nombres[j + 1];
+                    nombres[j + 1] = tempNombre;
+                }
+            }
+        }
+        for (int i = 0; i < cantidad; i++) {
+            System.out.println((i + 1) + ". " + nombres[i] + " - " + notas[i]);
         }
     }
     
