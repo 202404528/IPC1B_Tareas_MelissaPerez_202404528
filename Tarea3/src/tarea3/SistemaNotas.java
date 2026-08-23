@@ -1,6 +1,10 @@
 package tarea3;
 
 import java.util.Scanner;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.FileReader;
+import java.io.BufferedReader;
 
 public class SistemaNotas {
     
@@ -37,10 +41,10 @@ public class SistemaNotas {
                     calcularPromedio();
                     break;
                 case 4:
-                    
+                    guardarArchivo();
                     break;
                 case 5:
-                    
+                    cargarArchivo();
                     break;
                 case 6:
                     System.out.println("Hasta luego. ");
@@ -121,6 +125,44 @@ public class SistemaNotas {
             return 0;
         }
         return arreglo[indice] + sumaRecursiva(arreglo, indice - 1);
+    }
+    
+    public static void guardarArchivo() {
+        try {
+            FileWriter fw = new FileWriter("notas.txt");
+            for (int i = 0; i < cantidad; i++) {
+                fw.write(nombres[i] + "," + notas[i]);
+                fw.write("\n");
+            }
+            
+            fw.close();
+            System.out.println("Datos guardados exitosamente en notas.txt");
+        } catch (IOException e) {
+            System.out.println("Error al guardar el archivo");
+        }
+    }
+    
+    public static void cargarArchivo() {
+        try {
+            BufferedReader br = new BufferedReader(new FileReader("notas.txt"));
+            cantidad = 0;
+            
+            String linea = br.readLine();
+            while (linea !=null) {
+                String[] partes = linea.split(",");
+                String nombre = partes[0];
+                double nota = Double.parseDouble(partes[1]);
+                
+                nombres[cantidad] = nombre;
+                notas[cantidad] = nota;
+                cantidad++;
+                linea = br.readLine();
+            }
+            br.close();
+            System.out.println("Se cargaron " + cantidad + " estudiantes en el archivo.");
+        } catch (IOException e) {
+            System.out.println("El archivo notas.txt no existe aún.");
+        }
     }
     
 }
